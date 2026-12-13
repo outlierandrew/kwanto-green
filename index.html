@@ -258,7 +258,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
   :root{--banner-h:90px}
 }
 
-.stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:12px}
 .stat-strip .card{display:flex;align-items:center;gap:14px;padding:12px 16px}
 .stat-strip b{font-size:clamp(26px,2.6vw,38px);font-weight:800;white-space:nowrap}
 .stat-strip span{font-size:14px;color:#E6DCF0;line-height:1.35}
@@ -484,6 +484,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
     <div class="card"><b class="grad">~½</b><span>of NZ landfill waste comes from construction &amp; demolition</span></div>
     <div class="card"><b class="grad">5.5M m²</b><span>of NZ commercial property is green-certified</span></div>
     <div class="card"><b class="grad">16,000</b><span>homes certified through Homestar</span></div>
+    <div class="card"><b class="grad">$50bn+</b><span>certified in NZGBC's first 20 years</span></div>
   </div>
   <div class="map rv" style="height:min(46vh,420px);margin-top:16px">
     <span class="ax" style="left:16px;top:12px">▲ Commercial</span>
@@ -511,7 +512,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
         <div class="fact"><b>NZGBC</b><span>Run by the NZ Green Building Council</span></div>
         <div class="fact"><b>4 – 6 Stars</b><span>Best practice → world leadership</span></div>
         <div class="fact"><b>May 2026</b><span>6★ offices now need a 45% upfront carbon cut</span></div>
-        <div class="fact"><b>Family</b><span>Buildings · Interiors · Fitouts · Performance · Communities</span></div>
+        <div class="fact"><b>Family</b><span>Buildings · Fitouts (replaced Interiors in 2026) · Performance · Communities</span></div>
       </div>
     </div>
     <div>
@@ -525,7 +526,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
       </div>
       <div class="scale rv" style="margin-top:14px">
         <div class="s"><b>4★</b><span>Best practice</span></div>
-        <div class="s"><b>5★</b><span>Excellence</span></div>
+        <div class="s"><b>5★</b><span>NZ excellence</span></div>
         <div class="s hi"><b>6★</b><span>World leadership</span></div>
       </div>
       <div class="card rv" style="margin-top:14px">
@@ -552,16 +553,15 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
     </div>
     <div>
       <div class="card rv">
-        <h3>The scorecard covers</h3>
+        <h3>The v5 scorecard</h3>
         <div class="grid g2" style="margin-top:8px;gap:10px">
-          <div>🔥 Energy, health &amp; comfort</div><div>🏗️ Carbon (upfront + operational)</div>
-          <div>💧 Water</div><div>♻️ Construction waste</div>
-          <div>🌿 Materials</div><div>🏘️ Site &amp; community</div>
+          <div>🔥 <b>Healthy &amp; comfortable</b><br><span class="muted" style="font-size:13px">warmth, summer comfort, ventilation, moisture</span></div><div>⚡ <b>Efficient</b><br><span class="muted" style="font-size:13px">energy &amp; water use, operational carbon</span></div>
+          <div>🌿 <b>Environment</b><br><span class="muted" style="font-size:13px">embodied carbon, materials, construction waste</span></div><div>🏘️ <b>Liveable</b><br><span class="muted" style="font-size:13px">transport, eco-living, resilience</span></div>
         </div>
       </div>
       <div class="card rv" style="margin-top:14px">
         <h3>Why it's big</h3>
-        <p>Social and affordable housing providers and large developers use it at scale, so it shows up in volume housing, not just architect-designed one-offs. Kāinga Ora committed in 2020 to build <b>all its new homes to 6 Homestar</b>.</p>
+        <p>Social and affordable housing providers and large developers use it at scale, so it shows up in volume housing, not just architect-designed one-offs. Kāinga Ora committed in 2019 to build <b>all its new homes to 6 Homestar</b>.</p>
       </div>
       <div class="scale rv" style="margin-top:14px">
         <div class="s hi"><b>6★</b><span>Entry</span></div><div class="s"><b>7★</b></div><div class="s"><b>8★</b></div><div class="s"><b>9★</b></div><div class="s"><b>10★</b><span>Top</span></div>
@@ -704,9 +704,9 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
       <div class="g-back"><div class="stat grad">0 – 4%</div><p>World Green Building Council review: most certified green buildings carry 0–4%, while people <i>perceive</i> premiums of up to 29%.</p><div class="g-winner"></div></div></button>
     <button class="guess card"><div class="g-tool"><span class="logo sm" data-logo="passivehouse"></span><span>Passive House<br><small class="muted">typical home</small></span></div>
       <div class="g-front">?</div>
-      <div class="g-back"><div class="stat grad">~6 – 20%</div><p>Estimates vary widely. There's no reliable sector-wide NZ figure yet, which is an opportunity for good QS data.</p><div class="g-winner"></div></div></button>
+      <div class="g-back"><div class="stat grad">~6 – 20%+</div><p>One Auckland builder's estimate; other specialists quote far higher. NZ's first certified Passive House reportedly cost about 15% more. No reliable sector-wide NZ figure exists yet, which is an opportunity for good QS data.</p><div class="g-winner"></div></div></button>
   </div>
-  <div class="card rv" style="margin-top:16px;border-color:rgba(160,124,211,.5)"><p>💸 <b>The other side of the ledger:</b> Infometrics, for NZGBC, estimates a 6 Homestar home saves owners over <b>$62,000</b> in power and mortgage interest across 30 years.</p></div>
+  <div class="card rv" style="margin-top:16px;border-color:rgba(160,124,211,.5)"><p>💸 <b>The other side of the ledger:</b> Infometrics, for NZGBC, estimates a 6 Homestar home saves owners over <b>$62,000</b> in power and mortgage interest across 30 years (assuming a discounted green home loan).</p></div>
 </section>
 
 <!-- CALCULATOR -->
@@ -1102,7 +1102,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
 
 <button class="navbtn l" id="prevBtn" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
 <button class="navbtn r" id="nextBtn" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-<div class="help" id="help"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>O</kbd> overview · <kbd>T</kbd> timer · <kbd>F</kbd> fullscreen</div>
+<div class="help" id="help"><kbd>←</kbd><kbd>→</kbd> navigate · <kbd>O</kbd> overview · <kbd>T</kbd> timer · <kbd>F</kbd> fullscreen · <kbd>M</kbd> sound</div>
 
 <div class="overlay" id="overview"><h2 style="margin-bottom:20px;display:flex;align-items:center;gap:16px">Slides <button class="btn sm ghost live-only" id="ovRemote">📲 Presenter remote (R)</button></h2><div class="ov-grid" id="ovgrid"></div></div>
 <div class="overlay" id="joinOv"><div class="join-big"><div class="lobby-qr"><div class="qr-slot"></div><div class="qr-url"></div></div><div><h2>Scan to play along 📱</h2><p class="lead">No app, no sign-up. Just your name.</p><p class="muted" style="margin:16px 0 10px"><b class="joined-count">0</b> playing</p><div class="joined-list big" style="justify-content:flex-start"></div></div></div></div>
@@ -3505,6 +3505,7 @@ document.addEventListener('keydown',e=>{
   else if (k==='o'||k==='O') toggle('overview');
   else if (k==='t'||k==='T') toggleTimer();
   else if (k==='f'||k==='F') fs();
+  else if (k==='m'||k==='M') toggleMute();
   else if (k==='Escape'){ ov.classList.remove('show'); lq('joinOv').classList.remove('show'); lq('remoteOv').classList.remove('show'); }
   else if ((k==='j'||k==='J') && LIVE.ready) lq('joinOv').classList.toggle('show');
   else if ((k==='r'||k==='R') && LIVE.ready) lq('remoteOv').classList.toggle('show');
@@ -3602,7 +3603,7 @@ const Q = [
   {q:"Kwanto's estimate for Te Mirumiru landed within what % of the actual build cost?", o:["2%","5%","10%","15%"], a:0, f:"Within 2%, despite non-routine methods and sustainable materials."},
   /* ---- Medium (6–10): were you paying attention? ---- */
   {q:"What range does Homestar rate homes on?", o:["1 to 5 stars","1 to 10 stars","4 to 6 stars","6 to 10 stars"], a:3, f:"6 to 10. Anything below 6 can't be certified."},
-  {q:"Which Green Star rating means 'World Leadership'?", o:["4 Star","5 Star","6 Star","7 Star"], a:2, f:"4★ = best practice, 5★ = excellence, 6★ = world leadership."},
+  {q:"Which Green Star rating means 'World Leadership'?", o:["4 Star","5 Star","6 Star","7 Star"], a:2, f:"4★ = best practice, 5★ = New Zealand excellence, 6★ = world leadership."},
   {q:"How many 'petals' does the Living Building Challenge have?", o:["5","7","9","12"], a:1, f:"Place, Water, Energy, Health & Happiness, Materials, Equity and Beauty."},
   {q:"Which is the oldest of the major rating tools?", o:["LEED","Green Star","WELL","BREEAM"], a:3, f:"BREEAM, launched in the UK in 1990."},
   {q:"NZ's first certified Living Building (2017) belongs to which iwi?", o:["Ngāi Tahu","Ngāti Whātua Ōrākei","Ngāi Tūhoe","Waikato-Tainui"], a:2, f:"Te Kura Whare in Tāneatua, Ngāi Tūhoe's headquarters."},
@@ -3610,7 +3611,7 @@ const Q = [
   {q:"How many points does a home need for the minimum 6 Homestar rating?", o:["40","50","60","75"], a:2, f:"60 points. That's the minimum rating that can be certified."},
   {q:"Passive House airtightness limit at 50 Pa pressure?", o:["0.6 air changes/hour","1.5 air changes/hour","3 air changes/hour","5 air changes/hour"], a:0, f:"≤ 0.6 ACH50, proven on site with a blower-door test."},
   {q:"NABERSNZ added new tools in 2026. Which of these is NOT one of them?", o:["Shopping centres","Warehouses & cold stores","Retail stores","Hotels"], a:3, f:"No hotels (yet). The 2026 tools cover shopping centres, retail stores, warehouses and cold stores."},
-  {q:"NZ's first certified Passive House (2012) is in which Auckland suburb?", o:["Grey Lynn","Glendowie","Remuera","Devonport"], a:1, f:"Glendowie! It later sold at auction for $4.215 million."},
+  {q:"NZ's first certified Passive House (2012) is in which Auckland suburb?", o:["Grey Lynn","Glendowie","Remuera","Devonport"], a:1, f:"Glendowie! It sold at auction in 2025 for $4.215 million, $640,000 above its rateable value."},
   {q:"From May 2026, what upfront carbon reduction does a 6 Star Green Star office need?", o:["20%","31%","38%","45%"], a:3, f:"45% for 6★ offices, 38% for other 6★ buildings, and 31% for 5★ offices."},
 ];
 let qi=0;
@@ -3654,6 +3655,41 @@ function confetti(n){
   for(let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*300,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*6+4,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:120});
   if(!raf) loop();
 }
+function cannons(){
+  cv.width=innerWidth; cv.height=innerHeight;
+  const cols=['#A07CD3','#4F7BFF','#FFC857','#FF8FAB','#EEF2FF','#7FE0B0'];
+  [0,1].forEach(side=>{ for(let i=0;i<140;i++){ const x=side?innerWidth-10:10, dir=side?-1:1;
+    parts.push({x,y:innerHeight-10,vx:dir*(Math.random()*11+5),vy:-(Math.random()*16+12),s:Math.random()*7+4,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,life:150+Math.random()*60}); } });
+  if(!raf) loop();
+}
+/* ---------- Sound (Web Audio, no files). M = mute ---------- */
+const SND={ctx:null,muted:false,music:null};
+try{ SND.muted = localStorage.getItem('kwMute')==='1'; }catch(e){}
+function actx(){ if(!SND.ctx){ try{ SND.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(SND.ctx.state==='suspended') SND.ctx.resume(); return SND.ctx; }
+function tone(f,dur,{type='sine',vol=.18,at=0,slide=0}={}){
+  if(SND.muted) return; const c=actx(); if(!c) return; const t=c.currentTime+at;
+  const o=c.createOscillator(), g=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(slide) o.frequency.exponentialRampToValueAtTime(f*slide,t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t+dur+.05);
+}
+const sfx={
+  tick(last){ tone(last?1320:880,.07,{type:'square',vol:last?.09:.05}); },
+  reveal(){ [523,659,784,1047].forEach((f,i)=>tone(f,.35,{type:'triangle',vol:.16,at:i*.07})); },
+  join(){ tone(660,.12,{type:'sine',vol:.12}); tone(990,.16,{type:'sine',vol:.1,at:.08}); },
+  fanfare(){ const n=[[523,0],[523,.16],[523,.32],[698,.5],[880,.9],[784,1.15],[880,1.35],[1047,1.6]];
+    n.forEach(([f,a],i)=>{ tone(f,i===n.length-1?1.1:.3,{type:'sawtooth',vol:.08,at:a}); tone(f/2,i===n.length-1?1.1:.3,{type:'triangle',vol:.1,at:a}); }); },
+  award(){ tone(784,.2,{type:'triangle',vol:.14}); tone(1175,.4,{type:'triangle',vol:.12,at:.1}); }
+};
+function musicStart(){
+  musicStop(); if(SND.muted) return; const c=actx(); if(!c) return;
+  const bass=[110,110,131,98], arp=[440,523,659,523,440,523,659,784]; let step=0;
+  SND.music=setInterval(()=>{ if(SND.muted) return;
+    if(step%4===0) tone(bass[(step/4|0)%4],.35,{type:'triangle',vol:.09});
+    tone(arp[step%8]*(step%16<8?1:1.122),.12,{type:'sine',vol:.035}); step++; },190);
+}
+function musicStop(){ clearInterval(SND.music); SND.music=null; }
+function toggleMute(){ SND.muted=!SND.muted; try{ localStorage.setItem('kwMute',SND.muted?'1':'0'); }catch(e){} if(SND.muted) musicStop(); else if(LIVE.phase==='question') musicStart(); toast(SND.muted?'🔇 Sound off (M)':'🔊 Sound on (M)'); }
+document.addEventListener('pointerdown',()=>actx(),{once:true}); document.addEventListener('keydown',()=>actx(),{once:true});
 function loop(){
   cx.clearRect(0,0,cv.width,cv.height);
   parts.forEach(p=>{ p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life--; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.globalAlpha=Math.max(0,p.life/120); cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); });
@@ -3772,7 +3808,7 @@ function hostMsg(conn,d){
     send(p,{t:'welcome',name,av,score:p.score});
     broadcastAvs();
     syncPhone(key); renderPlayers();
-    if(isNew) toast(`${name} joined!`);
+    if(isNew){ toast(`${name} joined!`); sfx.join(); }
     return;
   }
   const p=LIVE.players[key]; if(!p) return;
@@ -3830,15 +3866,16 @@ function askQ(){
   lq('lqFact').classList.remove('show'); lq('lqFact').innerHTML=''; lq('lqBoard').innerHTML=''; lq('lqRight').innerHTML='';
   lq('lqNext').textContent='Reveal answer'; updateAnswered();
   broadcast({t:'q',i:LIVE.qi,n:Q.length,q:d.q,o:d.o,limit:LIVE.limit}); pushRemote();
-  clearInterval(LIVE.timer);
+  clearInterval(LIVE.timer); musicStart(); LIVE.lastTick=null;
   LIVE.timer=setInterval(()=>{
     const left=Math.max(0,LIVE.limit-(Date.now()-LIVE.qStart)/1000);
+    const sec=Math.ceil(left); if(sec<=5 && sec>0 && sec!==LIVE.lastTick){ LIVE.lastTick=sec; sfx.tick(sec===1); }
     lq('lqTimerFill').style.width=(left/LIVE.limit*100)+'%'; lq('lqSecs').textContent=Math.ceil(left)+'s';
     if(left<=0) endQuestion();
   },100);
 }
 function endQuestion(){
-  if(LIVE.phase!=='question') return; LIVE.phase='reveal'; clearInterval(LIVE.timer);
+  if(LIVE.phase!=='question') return; LIVE.phase='reveal'; clearInterval(LIVE.timer); musicStop(); sfx.reveal();
   lq('lqTimerFill').style.width='0%'; lq('lqSecs').textContent='';
   const d=Q[LIVE.qi], counts=[0,0,0,0], right=[];
   plist().forEach(([k,p])=>{
@@ -3873,7 +3910,7 @@ function finalLive(){
     return `<div class="pod p${i+1}"><div class="pod-name">${esc(e[1].name)}</div><div class="pod-score">${e[1].score} correct · ${fmtT(ttOf(e[1]))}</div><div class="pod-block">${['🥇','🥈','🥉'][i]}</div></div>`; }).join('');
   lq('lqRest').innerHTML = r.length>3 ? `<table class="final-tbl"><thead><tr><th>#</th><th>Player</th><th>Score</th><th>Total time</th></tr></thead><tbody>${r.slice(3).map(([,p],i)=>`<tr><td>${i+4}</td><td>${esc(p.name)}</td><td>${p.score}/${Q.length}</td><td>${fmtT(ttOf(p))}</td></tr>`).join('')}</tbody></table>` : '';
   r.forEach(([,p],i)=>send(p,{t:'end',rank:i+1,score:p.score,of:r.length,time:fmtT(ttOf(p))}));
-  setTimeout(()=>confetti(220),900); pushRemote();
+  musicStop(); sfx.fanfare(); setTimeout(()=>{ cannons(); confetti(160); },900); setTimeout(cannons,2600); pushRemote();
 }
 function liveAction(){
   if(!lq('lqLobby').hidden) return lq('lqStart').click();
@@ -3944,7 +3981,7 @@ lq('lqAwards').onclick=()=>{
   lq('podium').hidden=true; lq('lqRest').hidden=true; lq('lqAwards').hidden=true;
   const box=lq('awards'); box.hidden=false;
   box.innerHTML = A.length ? A.map((a,i)=>`<div class="card award" style="animation-delay:${i*0.8}s"><div class="ae">${a.e}</div><div class="at">${a.t}</div><div class="an">${a.ks.map(k=>esc(LIVE.players[k].name)).join(', ')}</div><div class="ad">${esc(a.d)}</div></div>`).join('') : '<p class="muted">Not enough plays for awards this time!</p>';
-  A.forEach((a,i)=>setTimeout(()=>{ a.ks.forEach(k=>send(LIVE.players[k],{t:'award',e:a.e,title:a.t,d:a.d})); confetti(40); },i*800+400));
+  A.forEach((a,i)=>setTimeout(()=>{ a.ks.forEach(k=>send(LIVE.players[k],{t:'award',e:a.e,title:a.t,d:a.d})); confetti(40); sfx.award(); },i*800+400));
   pushRemote();
 };
 
@@ -3957,7 +3994,7 @@ function remoteActions(){
   }
   if(t==='Kwanto: sustainability first') A.push(['cs','Switch case study']);
   if(t==='Team quiz' && !lq('liveQuiz').hidden){
-    if(!lq('lqLobby').hidden) A.push(['qstart',`▶ Start the quiz (${onlineCount()} players)`]);
+    if(!lq('lqLobby').hidden){ A.push(['qstart',`▶ Start the quiz (${onlineCount()} players)`]); A.push(['bots', LIVE.bots.length?'🤖 Remove rehearsal bots':'🤖 Add 8 rehearsal bots']); }
     else if(!lq('lqGame').hidden) A.push(['qnext', LIVE.phase==='question'?'Reveal answer':(LIVE.qi<Q.length-1?'Next question →':'Final results 🏆')]);
     else if(!lq('lqFinal').hidden && !LIVE.awardsShown) A.push(['awards','🏅 Show the awards']);
   }
@@ -3970,6 +4007,7 @@ function remoteCmd(c){
   else if(/^g[0-2]$/.test(c)) document.querySelectorAll('.guess')[+c[1]].click();
   else if(c==='cs'){ const on=document.querySelector('.cs-tabs .chip.on'); (on.nextElementSibling||on.parentElement.firstElementChild).click(); }
   else if(c==='qstart') lq('lqStart').click(); else if(c==='qnext') lq('lqNext').click(); else if(c==='awards') lq('lqAwards').click();
+  else if(c==='bots'){ toggleRehearsal(); pushRemote(); }
   else if(c==='join') lq('joinOv').classList.toggle('show');
 }
 function pushRemote(){
