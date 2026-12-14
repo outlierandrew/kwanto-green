@@ -3632,6 +3632,25 @@ function addRoomPts(n){
 /* ---------- Live phone play (PeerJS, no sign-in) ---------- */
 const PLAY_ID = new URLSearchParams(location.search).get('play');
 const REMOTE_ID = new URLSearchParams(location.search).get('remote'), REMOTE_K = new URLSearchParams(location.search).get('k');
+/* ICE servers: STUN finds a direct path; TURN relays when Wi-Fi or mobile networks block it.
+   Optional: paste a free Open Relay API key (dashboard.metered.ca) for a dedicated relay. */
+const TURN_KEY='';
+const ICE_BASE=[
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+  {urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'},
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
+];
+let _iceP=null;
+function peerOpts(){
+  if(!_iceP) _iceP=(async()=>{
+    let extra=[];
+    if(TURN_KEY){ try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),4000);
+      const r=await fetch('https://openrelayproject.metered.ca/api/v1/turn/credentials?apiKey='+encodeURIComponent(TURN_KEY),{signal:ctl.signal}); clearTimeout(t);
+      if(r.ok) extra=await r.json(); }catch(e){} }
+    return {config:{iceServers:[...(Array.isArray(extra)?extra:[]),...ICE_BASE]}};
+  })();
+  return _iceP;
+}
 const PEER_URLS=['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
 const QR_URLS=['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'];
 const COLORS=['#A07CD3','#F8E481','#4FC3B8','#FF8FAB'], SHAPES=['◆','●','▲','■'];
@@ -3671,7 +3690,7 @@ async function hostInit(){
   try{ await loadScript(QR_URLS); await loadScript(PEER_URLS); }catch(e){ html.classList.remove('live-pending'); html.classList.add('live-failed'); return; }
   LIVE.failT=setTimeout(()=>{ if(!LIVE.ready){ if(!ssGet('kq-retried')){ ssSet('kq-retried','1'); location.reload(); return; } html.classList.remove('live-pending'); html.classList.add('live-failed'); } },15000);
   LIVE.url=location.origin+location.pathname+'?play='+encodeURIComponent(id);
-  const peer=new Peer(id); LIVE.peer=peer;
+  const peer=new Peer(id, await peerOpts()); LIVE.peer=peer;
   peer.on('open',()=>{
     LIVE.ready=true; clearTimeout(LIVE.failT); ssSet('kq-retried',''); html.classList.remove('live-pending','live-failed'); html.classList.add('live-on');
     const svg=qrSvg(LIVE.url);
@@ -3948,14 +3967,17 @@ function remoteInit(){
   async function start(){
     scr.innerHTML='<div class="spinner"></div><p class="muted">Connecting to the presentation…</p>';
     try{ await loadScript(PEER_URLS); }catch(e){ scr.innerHTML='<p class="ph-err">Couldn\'t load. Check you\'re online, then refresh.</p>'; return; }
-    peer=new Peer();
+    peer=new Peer(undefined, await peerOpts());
     peer.on('open',connect);
     peer.on('disconnected',()=>{ try{ peer.reconnect(); }catch(e){} });
     peer.on('error',()=>retry());
   }
+  let wd=null, slow=0;
   function connect(){
-    conn=peer.connect(REMOTE_ID,{reliable:true});
-    conn.on('open',()=>conn.send({t:'rhello',k:REMOTE_K}));
+    if(conn){ try{ conn.removeAllListeners&&conn.removeAllListeners(); conn.close(); }catch(e){} }
+    const c=conn=peer.connect(REMOTE_ID,{reliable:true});
+    clearTimeout(wd); wd=setTimeout(()=>{ if(c===conn && !c.open){ slow++; if(slow>=2) scr.innerHTML='<div class="spinner"></div><p class="muted">Still connecting… Try the same Wi-Fi as the laptop, or switch between Wi-Fi and mobile data.</p>'; connect(); } },9000);
+    conn.on('open',()=>{ slow=0; clearTimeout(wd); conn.send({t:'rhello',k:REMOTE_K}); });
     conn.on('data',m=>{ if(m && m.t==='rstate'){ st=m; if(!t0){ t0=Date.now(); ssSet('kq-rt0',String(t0)); } render(); } });
     conn.on('close',retry);
   }
@@ -4027,16 +4049,21 @@ function phoneInit(){
   async function start(){
     try{ await loadScript(PEER_URLS); }catch(e){ return joinScreen("Couldn't load the game. Check you're online and try again."); }
     if(peer && !peer.destroyed){ if(peer.open) connect(); return; }
-    peer=new Peer();
+    peer=new Peer(undefined, await peerOpts());
     peer.on('open',connect);
     peer.on('disconnected',()=>{ try{ peer.reconnect(); }catch(e){} });
     peer.on('error',e=>{ const t=e&&e.type;
       if(t==='peer-unavailable'){ if(joined) retry(); else { joinScreen("Can't find the game yet. Is the presentation open on the big screen?"); setTimeout(()=>{ if(!connOpen) connect(); },4000); } }
       else if(!joined) joinScreen('Connection problem. Try again, or switch to mobile data.'); });
   }
+  let wd=null, slow=0;
   function connect(){
-    conn=peer.connect(PLAY_ID,{reliable:true});
-    conn.on('open',()=>{ connOpen=true; tries=0; conn.send({t:'hello',key}); if(pending||joined) sendJoin(); });
+    if(conn){ try{ conn.removeAllListeners&&conn.removeAllListeners(); conn.close(); }catch(e){} }
+    const c=conn=peer.connect(PLAY_ID,{reliable:true});
+    clearTimeout(wd); wd=setTimeout(()=>{ if(c===conn && !connOpen){ slow++;
+      if(slow>=2 && (pending||joined)) show('<div class="spinner"></div><p class="muted">Still connecting… Try the same Wi-Fi as the presenter, or switch between Wi-Fi and mobile data.</p>');
+      connect(); } },9000);
+    conn.on('open',()=>{ connOpen=true; tries=0; slow=0; clearTimeout(wd); conn.send({t:'hello',key}); if(pending||joined) sendJoin(); });
     conn.on('data',onMsg);
     conn.on('close',()=>{ connOpen=false; retry(); });
   }
