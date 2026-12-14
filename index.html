@@ -177,7 +177,9 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .cs-tabs{display:flex;gap:8px}
 .cs-pane{display:none}
 .cs-pane.on{display:block;animation:pop .4s ease}
-.guess{text-align:left;display:flex;flex-direction:column;gap:10px;min-height:220px;cursor:pointer}
+.guess{text-align:left;display:flex;flex-direction:column;gap:8px;min-height:200px;cursor:pointer}
+.guess .g-back p{font-size:clamp(13px,1.05vw,15px);line-height:1.4;margin:6px 0 0}
+.guess .g-back .stat{font-size:clamp(30px,3vw,44px)}
 html.live-on .guess .g-back p{font-size:clamp(14px,1.1vw,16px)}
 .g-tool{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
 .g-front{flex:1;display:grid;place-items:center;font-size:84px;font-weight:800;color:var(--brand);opacity:.6;transition:.3s}
@@ -263,6 +265,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .stat-col b{font-size:clamp(26px,2.5vw,38px);font-weight:800;white-space:nowrap;min-width:4em}.stat-col span{font-size:15px;color:#E6DCF0;line-height:1.35}
 .map.sq{height:min(calc(100vh - 56px - var(--banner-h) - 175px),680px);aspect-ratio:1/1;width:auto}
 .map.sq .logo{transform:scale(1.12)}
+.map.sq .ax.both{transform:translate(-50%,-50%);background:var(--bg,#2a1233);padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px}
 .stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:12px}
 .stat-strip .card{display:flex;align-items:center;gap:14px;padding:12px 16px}
 .stat-strip b{font-size:clamp(26px,2.6vw,38px);font-weight:800;white-space:nowrap}
@@ -298,6 +301,8 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .fins{animation:fins .9s linear infinite}
 @keyframes fins{to{transform:translateX(-16px)}}
 .walk{animation:bob 1.1s ease-in-out infinite}
+.patrol{transform-box:fill-box;transform-origin:center;animation:patrol 16s ease-in-out infinite}
+@keyframes patrol{0%{transform:translateX(-560px) scaleX(1)}44%{transform:translateX(0) scaleX(1)}50%{transform:translateX(0) scaleX(-1)}94%{transform:translateX(-560px) scaleX(-1)}100%{transform:translateX(-560px) scaleX(1)}}
 .hammer{transform-box:fill-box;transform-origin:0% 0%;animation:hammer .5s ease-in-out infinite alternate}
 @keyframes hammer{from{transform:rotate(-30deg)}to{transform:rotate(12deg)}}
 .close-fam{display:flex;align-items:flex-end;gap:12px}
@@ -478,15 +483,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
   <div class="eyebrow rv">Kwanto internal</div>
   <h1 class="rv">Building <span class="grad">better.</span></h1>
   <p class="lead rv" style="margin-top:18px">A 20-minute tour of the green building rating tools shaping construction in Aotearoa, and what they mean for us.</p>
-  <div class="rv" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap">
-    <span class="logo sm" data-logo="greenstar"></span>
-    <span class="logo sm" data-logo="homestar"></span>
-    <span class="logo sm" data-logo="passivehouse"></span>
-    <span class="logo sm" data-logo="nabersnz"></span>
-    <span class="logo sm" data-logo="lbc"></span>
-    <span class="logo sm" data-logo="toitu"></span>
-  </div>
-  <p class="muted rv" style="margin-top:28px;font-size:15px">Caroline Parkinson</p>
+    <p class="muted rv" style="margin-top:34px;font-size:15px">Caroline Parkinson</p>
   <div class="title-remote"><h3>📲 Caroline only</h3><div class="qr-remote"></div></div>
 </section>
 
@@ -496,22 +493,23 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
   <h2 class="rv" style="margin-bottom:14px">Making "green" <span class="grad">measurable</span></h2>
   <div class="why-grid">
     <div class="stat-col rv">
-      <div class="card"><b class="grad">~½</b><span>of NZ landfill waste comes from construction &amp; demolition</span></div>
+      <div class="card"><b class="grad">50%</b><span>of NZ landfill waste comes from construction &amp; demolition</span></div>
       <div class="card"><b class="grad">5.5M m²</b><span>of NZ commercial property is green-certified</span></div>
       <div class="card"><b class="grad">16,000</b><span>homes certified through Homestar</span></div>
       <div class="card"><b class="grad">$50bn+</b><span>certified in NZGBC's first 20 years</span></div>
     </div>
     <div class="map sq rv">
       <span class="ax" style="left:14px;top:12px">▲ Commercial</span>
-      <span class="ax" style="left:14px;bottom:12px">▼ Homes</span>
-      <span class="ax" style="left:14px;top:50%;transform:translateY(-150%)">◀ Design &amp; build</span>
-      <span class="ax" style="right:14px;top:50%;transform:translateY(-150%)">Real performance ▶</span>
-      <div class="node" style="left:27%;top:25%"><span class="logo" data-logo="greenstar"></span></div>
-      <div class="node" style="left:74%;top:18%"><span class="logo" data-logo="nabersnz"></span></div>
-      <div class="node" style="left:74%;top:37%"><span class="logo sm" data-logo="toitu"></span></div>
-      <div class="node" style="left:48%;top:60%"><span class="logo" data-logo="passivehouse"></span></div>
-      <div class="node" style="left:76%;top:76%"><span class="logo" data-logo="lbc"></span></div>
-      <div class="node" style="left:24%;top:80%"><span class="logo" data-logo="homestar"></span></div>
+      <span class="ax" style="left:14px;bottom:40px">▼ Homes</span>
+      <span class="ax" style="left:14px;bottom:12px">◀ Design &amp; build</span>
+      <span class="ax" style="right:14px;bottom:12px">Real performance ▶</span>
+      <span class="ax both" style="left:50%;top:50%">Both ▲▼</span>
+      <div class="node" style="left:28%;top:22%"><span class="logo" data-logo="greenstar"></span></div>
+      <div class="node" style="left:74%;top:15%"><span class="logo" data-logo="nabersnz"></span></div>
+      <div class="node" style="left:74%;top:31%"><span class="logo sm" data-logo="toitu"></span></div>
+      <div class="node" style="left:27%;top:50%"><span class="logo" data-logo="passivehouse"></span></div>
+      <div class="node" style="left:74%;top:50%"><span class="logo" data-logo="lbc"></span></div>
+      <div class="node" style="left:28%;top:76%"><span class="logo" data-logo="homestar"></span></div>
     </div>
   </div>
 </section>
@@ -658,7 +656,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
 </section>
 
 <!-- 9 CARBON + 2026 -->
-<section class="slide" data-title="Carbon &amp; what's changing">
+<section class="slide" data-title="Carbon &amp; what's changed">
   <div class="eyebrow rv">The rising issue</div>
   <h2 class="rv" style="margin-bottom:14px">Carbon is the new currency</h2>
   <div class="grid g3 rv">
@@ -667,7 +665,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
     <div class="card"><h3>Tools of the trade</h3><p>Lifecycle assessment (LCA) and environmental product declarations (EPDs) turn materials into carbon numbers, much like a QS turns quantities into dollars.</p></div>
   </div>
   <div class="rv" style="margin-top:16px">
-    <div class="lb-title" style="margin-top:0">What's changing in 2026</div>
+    <div class="lb-title" style="margin-top:0">What's changed in 2026</div>
     <div class="timeline">
       <div class="card"><span class="tag warm">May 2026</span><b>Green Star raises the carbon bar</b><span>6★ offices: 45% less upfront carbon</span></div>
       <div class="card"><span class="tag warm">Mar 2026</span><b>Green Star Fitouts</b><span>A new tool, launched with Australia</span></div>
@@ -710,17 +708,17 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
 <section class="slide" data-title="Guess the premium">
   <div class="eyebrow rv">QS instincts on the line</div>
   <h2 class="rv">Guess the premium</h2>
-  <p class="lead rv" style="margin:-6px 0 12px">How much extra does certification add to the build? Shout out a number, then click to reveal.</p>
+  <p class="lead rv" style="margin:-6px 0 12px">How much extra does certification add to the build?</p>
   <div class="grid g3 rv">
     <button class="guess card"><div class="g-tool"><span class="logo sm" data-logo="homestar"></span><span>6 Homestar v5<br><small class="muted">vs current Building Code</small></span></div>
       <div class="g-front">?</div>
-      <div class="g-back"><div class="stat grad">0 – 1.3%</div><p>Aurecon study, <b>costed by Kwanto</b>. No extra cost for a 2-bed terrace in Wellington or Christchurch, up to 1.3% for a 4-bed standalone in Christchurch (excl. fees).</p><div class="g-winner"></div></div></button>
+      <div class="g-back"><div class="stat grad">0 – 1.3%</div><p>Aurecon study, <b>costed by Kwanto</b>: nil for a 2-bed terrace, up to 1.3% for a 4-bed standalone (excl. fees).</p><div class="g-winner"></div></div></button>
     <button class="guess card"><div class="g-tool"><span class="logo sm" data-logo="greenstar"></span><span>Green Star<br><small class="muted">certified commercial</small></span></div>
       <div class="g-front">?</div>
-      <div class="g-back"><div class="stat grad">0 – 4%</div><p>World Green Building Council review: most certified green buildings carry 0–4%, while people <i>perceive</i> premiums of up to 29%.</p><div class="g-winner"></div></div></button>
+      <div class="g-back"><div class="stat grad">0 – 4%</div><p>World Green Building Council: most certified buildings cost 0–4% more, but people <i>perceive</i> up to 29%.</p><div class="g-winner"></div></div></button>
     <button class="guess card"><div class="g-tool"><span class="logo sm" data-logo="passivehouse"></span><span>Passive House<br><small class="muted">typical home</small></span></div>
       <div class="g-front">?</div>
-      <div class="g-back"><div class="stat grad">~6 – 20%+</div><p>One Auckland builder's estimate; other specialists quote far higher. NZ's first certified Passive House reportedly cost about 15% more. No reliable sector-wide NZ figure exists yet, which is an opportunity for good QS data.</p><div class="g-winner"></div></div></button>
+      <div class="g-back"><div class="stat grad">~6 – 20%+</div><p>One Auckland builder's estimate; others quote higher. No reliable NZ-wide figure yet: an opportunity for good QS data.</p><div class="g-winner"></div></div></button>
   </div>
   <div class="card rv" style="margin-top:16px;border-color:rgba(160,124,211,.5)"><p>💸 <b>The other side of the ledger:</b> Infometrics, for NZGBC, estimates a 6 Homestar home saves owners over <b>$62,000</b> in power and mortgage interest across 30 years (assuming a discounted green home loan).</p></div>
 </section>
@@ -920,7 +918,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
     <rect x="686" y="104" width="42" height="10" rx="1.5" fill="url(#lgTimber)"/><line x1="686" y1="109" x2="728" y2="109" stroke="#A9733D" stroke-width="1"/>
     <rect x="695" y="103" width="3" height="12" fill="#3A4A7A"/><rect x="716" y="103" width="3" height="12" fill="#3A4A7A"/></g>
 </g>
-<g class="st" data-s="1" data-until="10"><g transform="translate(578,172)"><g class="walk" style="">
+<g class="st" data-s="0"><g transform="translate(578,172)"><g class="walk" style="">
       <ellipse cx="0" cy="0" rx="11" ry="2.5" fill="#000" opacity=".25"/>
       <rect x="-6.5" y="-17" width="5.5" height="16" rx="2" fill="#2A3A5A"/><rect x="1" y="-17" width="5.5" height="16" rx="2" fill="#2A3A5A"/>
       <rect x="-8" y="-3" width="8" height="3.5" rx="1.5" fill="#4A3424"/><rect x="0" y="-3" width="8" height="3.5" rx="1.5" fill="#4A3424"/>
@@ -931,17 +929,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
       <ellipse cx="-9.2" cy="-41.2" rx="1.4" ry="2.1" fill="url(#pxSkin)"/><ellipse cx="9.2" cy="-41.2" rx="1.4" ry="2.1" fill="url(#pxSkin)"/><ellipse cx="0.0" cy="-42.0" rx="9.5" ry="9.9" fill="url(#pxSkin)"/><ellipse cx="-3.6" cy="-42.0" rx="2.4" ry="2.9" fill="#fff"/><circle cx="-3.6" cy="-41.6" r="1.9" fill="#6B4226"/><circle cx="-3.6" cy="-41.6" r="1.0" fill="#1A0F1F"/><circle cx="-4.3" cy="-42.5" r="0.6" fill="#fff"/><circle cx="-3.0" cy="-40.9" r="0.3" fill="#fff" opacity=".8"/><ellipse cx="3.6" cy="-42.0" rx="2.4" ry="2.9" fill="#fff"/><circle cx="3.6" cy="-41.6" r="1.9" fill="#6B4226"/><circle cx="3.6" cy="-41.6" r="1.0" fill="#1A0F1F"/><circle cx="2.9" cy="-42.5" r="0.6" fill="#fff"/><circle cx="4.2" cy="-40.9" r="0.3" fill="#fff" opacity=".8"/><path d="M-5.9 -46.0 Q-3.6 -48.4 -1.3 -47.0" stroke="#5A3A22" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M5.9 -46.0 Q3.6 -48.4 1.3 -47.0" stroke="#5A3A22" stroke-width="1.0" fill="none" stroke-linecap="round"/><ellipse cx="0.0" cy="-38.8" rx="1.0" ry="0.8" fill="#C98265" opacity=".7"/><path d="M-2.7 -37.1 Q0.0 -33.7 2.7 -37.1 Z" fill="#7A2335"/><path d="M-1.5 -35.5 Q0.0 -34.3 1.5 -35.5" fill="#FF8FA3"/><path d="M-2.1 -36.7 h4.3 v0.7 q-2.1 0.4 -4.3 0z" fill="#fff"/><ellipse cx="-5.5" cy="-38.6" rx="1.6" ry="1.0" fill="#FF7E9A" opacity=".4"/><ellipse cx="5.5" cy="-38.6" rx="1.6" ry="1.0" fill="#FF7E9A" opacity=".4"/>
       <path d="M-9.6 -50 a9.6 9 0 0 1 19.2 0z" fill="#F7C51E"/><path d="M-6 -56 q6 -4 12 0" stroke="#FFE27A" stroke-width="1.4" fill="none"/><rect x="-12" y="-51.5" width="24" height="4" rx="2" fill="#E9B20F"/><rect x="-1.2" y="-60" width="2.4" height="8" rx="1.2" fill="#E5AF0B"/>
       <rect x="-26" y="-56" width="52" height="5" rx="1.5" fill="url(#lgTimber)" transform="rotate(-6)"/></g></g></g>
-<g class="st" data-s="1" data-until="17"><g transform="translate(1440,172)"><g class="walk" style="animation-delay:.6s">
-      <ellipse cx="0" cy="0" rx="11" ry="2.5" fill="#000" opacity=".25"/>
-      <rect x="-6.5" y="-17" width="5.5" height="16" rx="2" fill="#2A3A5A"/><rect x="1" y="-17" width="5.5" height="16" rx="2" fill="#2A3A5A"/>
-      <rect x="-8" y="-3" width="8" height="3.5" rx="1.5" fill="#4A3424"/><rect x="0" y="-3" width="8" height="3.5" rx="1.5" fill="#4A3424"/>
-      <rect x="-8.5" y="-35" width="17" height="21" rx="5" fill="#3A4A7A"/>
-      <path d="M-8.5 -32 q0 -3 3 -3 h11 q3 0 3 3 v17 h-17z" fill="#FF8A1F"/>
-      <rect x="-8.5" y="-26" width="17" height="2.4" fill="#F4F1C9"/><rect x="-8.5" y="-21" width="17" height="2.4" fill="#F4F1C9"/>
-      <path d="M7 -29 q8 4 14 6" class="bstroke"/><path d="M-6 -29 q8 6 16 8" class="bstroke"/>
-      <ellipse cx="-9.2" cy="-41.2" rx="1.4" ry="2.1" fill="url(#pxSkin)"/><ellipse cx="9.2" cy="-41.2" rx="1.4" ry="2.1" fill="url(#pxSkin)"/><ellipse cx="0.0" cy="-42.0" rx="9.5" ry="9.9" fill="url(#pxSkin)"/><ellipse cx="-3.6" cy="-42.0" rx="2.4" ry="2.9" fill="#fff"/><circle cx="-3.6" cy="-41.6" r="1.9" fill="#6B4226"/><circle cx="-3.6" cy="-41.6" r="1.0" fill="#1A0F1F"/><circle cx="-4.3" cy="-42.5" r="0.6" fill="#fff"/><circle cx="-3.0" cy="-40.9" r="0.3" fill="#fff" opacity=".8"/><ellipse cx="3.6" cy="-42.0" rx="2.4" ry="2.9" fill="#fff"/><circle cx="3.6" cy="-41.6" r="1.9" fill="#6B4226"/><circle cx="3.6" cy="-41.6" r="1.0" fill="#1A0F1F"/><circle cx="2.9" cy="-42.5" r="0.6" fill="#fff"/><circle cx="4.2" cy="-40.9" r="0.3" fill="#fff" opacity=".8"/><path d="M-5.9 -46.0 Q-3.6 -48.4 -1.3 -47.0" stroke="#5A3A22" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M5.9 -46.0 Q3.6 -48.4 1.3 -47.0" stroke="#5A3A22" stroke-width="1.0" fill="none" stroke-linecap="round"/><ellipse cx="0.0" cy="-38.8" rx="1.0" ry="0.8" fill="#C98265" opacity=".7"/><path d="M-2.7 -37.1 Q0.0 -33.7 2.7 -37.1 Z" fill="#7A2335"/><path d="M-1.5 -35.5 Q0.0 -34.3 1.5 -35.5" fill="#FF8FA3"/><path d="M-2.1 -36.7 h4.3 v0.7 q-2.1 0.4 -4.3 0z" fill="#fff"/><ellipse cx="-5.5" cy="-38.6" rx="1.6" ry="1.0" fill="#FF7E9A" opacity=".4"/><ellipse cx="5.5" cy="-38.6" rx="1.6" ry="1.0" fill="#FF7E9A" opacity=".4"/>
-      <path d="M-9.6 -50 a9.6 9 0 0 1 19.2 0z" fill="#F7C51E"/><path d="M-6 -56 q6 -4 12 0" stroke="#FFE27A" stroke-width="1.4" fill="none"/><rect x="-12" y="-51.5" width="24" height="4" rx="2" fill="#E9B20F"/><rect x="-1.2" y="-60" width="2.4" height="8" rx="1.2" fill="#E5AF0B"/>
-      <path d="M14 -22 h30 l-7 12 h-18z" fill="#4FC3B8"/><circle cx="40" cy="-5" r="5" fill="#222"/><circle cx="40" cy="-5" r="2" fill="#888"/><line x1="36" y1="-10" x2="40" y2="-5" stroke="#555" stroke-width="2"/><path d="M18 -22 q8 -8 22 -2" fill="#7A5230"/></g></g></g>
+
 <g class="st" data-s="2"><rect x="634" y="160" width="332" height="13" rx="1" fill="url(#lgConcrete)"/><rect x="634" y="160" width="332" height="2.5" fill="#E2E6EE"/></g>
 <g class="st" data-s="2" data-until="4"><g transform="translate(1110,172)"><g class="drive">
   <ellipse cx="70" cy="0" rx="72" ry="4" fill="#000" opacity=".28"/>
@@ -965,7 +953,7 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
   <rect x="680" y="43" width="240" height="5" rx="2" fill="#5C6EA9"/>
   <rect x="616" y="96" width="368" height="6" rx="2" fill="#AAB3CC"/><rect x="616" y="101" width="368" height="2" fill="#7D87A6"/>
   <rect x="880" y="28" width="12" height="20" fill="#3A4A7A"/><rect x="877" y="26" width="18" height="4" fill="#5C6EA9"/></g>
-<g class="st" data-s="6" data-until="9"><g transform="translate(0,-92)"><g transform="translate(770,172)"><g class="" style="">
+<g class="st" data-s="0"><g transform="translate(0,0)"><g transform="translate(180,172)"><g class="walk" style="animation-delay:.3s">
       <ellipse cx="0" cy="0" rx="11" ry="2.5" fill="#000" opacity=".25"/>
       <rect x="-6.5" y="-17" width="5.5" height="16" rx="2" fill="#2A3A5A"/><rect x="1" y="-17" width="5.5" height="16" rx="2" fill="#2A3A5A"/>
       <rect x="-8" y="-3" width="8" height="3.5" rx="1.5" fill="#4A3424"/><rect x="0" y="-3" width="8" height="3.5" rx="1.5" fill="#4A3424"/>
@@ -1034,6 +1022,17 @@ html.phone #phone{display:flex;flex-direction:column;min-height:100vh;min-height
   <circle r="26" fill="url(#lgYellow)" stroke="#FFF3B0" stroke-width="2"/><circle r="20" fill="none" stroke="#C98A12" stroke-width="1.2" stroke-dasharray="2 2"/>
   <path d="M0 -12 l3.5 7.5 8 1 -6 5.5 1.5 8 -7 -4 -7 4 1.5 -8 -6 -5.5 8 -1z" fill="#2A1034"/>
   <text y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#F8E481" font-family="Plus Jakarta Sans,sans-serif" letter-spacing="1.5">CERTIFIED</text></g></g>
+<g class="st" data-s="0"><g transform="translate(1440,172)"><g class="patrol"><g class="walk" style="animation-delay:.6s">
+      <ellipse cx="0" cy="0" rx="11" ry="2.5" fill="#000" opacity=".25"/>
+      <rect x="-6.5" y="-17" width="5.5" height="16" rx="2" fill="#2A3A5A"/><rect x="1" y="-17" width="5.5" height="16" rx="2" fill="#2A3A5A"/>
+      <rect x="-8" y="-3" width="8" height="3.5" rx="1.5" fill="#4A3424"/><rect x="0" y="-3" width="8" height="3.5" rx="1.5" fill="#4A3424"/>
+      <rect x="-8.5" y="-35" width="17" height="21" rx="5" fill="#3A4A7A"/>
+      <path d="M-8.5 -32 q0 -3 3 -3 h11 q3 0 3 3 v17 h-17z" fill="#FF8A1F"/>
+      <rect x="-8.5" y="-26" width="17" height="2.4" fill="#F4F1C9"/><rect x="-8.5" y="-21" width="17" height="2.4" fill="#F4F1C9"/>
+      <path d="M7 -29 q8 4 14 6" class="bstroke"/><path d="M-6 -29 q8 6 16 8" class="bstroke"/>
+      <ellipse cx="-9.2" cy="-41.2" rx="1.4" ry="2.1" fill="url(#pxSkin)"/><ellipse cx="9.2" cy="-41.2" rx="1.4" ry="2.1" fill="url(#pxSkin)"/><ellipse cx="0.0" cy="-42.0" rx="9.5" ry="9.9" fill="url(#pxSkin)"/><ellipse cx="-3.6" cy="-42.0" rx="2.4" ry="2.9" fill="#fff"/><circle cx="-3.6" cy="-41.6" r="1.9" fill="#6B4226"/><circle cx="-3.6" cy="-41.6" r="1.0" fill="#1A0F1F"/><circle cx="-4.3" cy="-42.5" r="0.6" fill="#fff"/><circle cx="-3.0" cy="-40.9" r="0.3" fill="#fff" opacity=".8"/><ellipse cx="3.6" cy="-42.0" rx="2.4" ry="2.9" fill="#fff"/><circle cx="3.6" cy="-41.6" r="1.9" fill="#6B4226"/><circle cx="3.6" cy="-41.6" r="1.0" fill="#1A0F1F"/><circle cx="2.9" cy="-42.5" r="0.6" fill="#fff"/><circle cx="4.2" cy="-40.9" r="0.3" fill="#fff" opacity=".8"/><path d="M-5.9 -46.0 Q-3.6 -48.4 -1.3 -47.0" stroke="#5A3A22" stroke-width="1.0" fill="none" stroke-linecap="round"/><path d="M5.9 -46.0 Q3.6 -48.4 1.3 -47.0" stroke="#5A3A22" stroke-width="1.0" fill="none" stroke-linecap="round"/><ellipse cx="0.0" cy="-38.8" rx="1.0" ry="0.8" fill="#C98265" opacity=".7"/><path d="M-2.7 -37.1 Q0.0 -33.7 2.7 -37.1 Z" fill="#7A2335"/><path d="M-1.5 -35.5 Q0.0 -34.3 1.5 -35.5" fill="#FF8FA3"/><path d="M-2.1 -36.7 h4.3 v0.7 q-2.1 0.4 -4.3 0z" fill="#fff"/><ellipse cx="-5.5" cy="-38.6" rx="1.6" ry="1.0" fill="#FF7E9A" opacity=".4"/><ellipse cx="5.5" cy="-38.6" rx="1.6" ry="1.0" fill="#FF7E9A" opacity=".4"/>
+      <path d="M-9.6 -50 a9.6 9 0 0 1 19.2 0z" fill="#F7C51E"/><path d="M-6 -56 q6 -4 12 0" stroke="#FFE27A" stroke-width="1.4" fill="none"/><rect x="-12" y="-51.5" width="24" height="4" rx="2" fill="#E9B20F"/><rect x="-1.2" y="-60" width="2.4" height="8" rx="1.2" fill="#E5AF0B"/>
+      <path d="M14 -22 h30 l-7 12 h-18z" fill="#4FC3B8"/><circle cx="40" cy="-5" r="5" fill="#222"/><circle cx="40" cy="-5" r="2" fill="#888"/><line x1="36" y1="-10" x2="40" y2="-5" stroke="#555" stroke-width="2"/><path d="M18 -22 q8 -8 22 -2" fill="#7A5230"/></g></g></g></g>
 </svg>
   <div class="stage-label">Now: <b id="stageText">Surveying the site</b></div>
   <div class="slide-no" id="slideNo">1 / 18</div>
@@ -3514,7 +3513,7 @@ const Q = [
   {q:"Which Green Star rating means 'World Leadership'?", o:["4 Star","5 Star","6 Star","7 Star"], a:2, f:"4★ = best practice, 5★ = New Zealand excellence, 6★ = world leadership."},
   {q:"Green Star was originally developed in which country?", o:["New Zealand","Australia","United Kingdom","United States"], a:1, w:1, f:"Australia. The Green Building Council of Australia created it, and NZGBC adapted it for New Zealand."},
   {q:"How many 'petals' does the Living Building Challenge have?", o:["5","7","9","12"], a:1, f:"Place, Water, Energy, Health & Happiness, Materials, Equity and Beauty."},
-  {q:"Which is the oldest of the major rating tools?", o:["LEED","Green Star","WELL","BREEAM"], a:3, f:"BREEAM, launched in the UK in 1990."},
+  {q:"NZ's first certified Living Building, Te Kura Whare, belongs to which iwi?", o:["Ngāi Tahu","Ngāi Tūhoe","Ngāti Whātua","Waikato-Tainui"], a:1, f:"Ngāi Tūhoe. Te Kura Whare in Tāneatua was certified in 2017."},
   /* ---- Hard ---- */
   {q:"NZ's first certified Passive House (2012) is in which Auckland suburb?", o:["Grey Lynn","Glendowie","Remuera","Devonport"], a:1, w:1, f:"Glendowie! It sold at auction in 2025 for $4.215 million, $640,000 above its rateable value."},
   {q:"Passive House airtightness limit at 50 Pa pressure?", o:["0.6 air changes/hour","1.5 air changes/hour","3 air changes/hour","5 air changes/hour"], a:0, f:"≤ 0.6 ACH50, proven on site with a blower-door test."},
@@ -3935,7 +3934,7 @@ function remoteCmd(c){
   else if(c==='bots'){ toggleRehearsal(); pushRemote(); }
   else if(c==='join') lq('joinOv').classList.toggle('show');
 }
-const NOTES={"Title": "Kia ora everyone. Today is a quick tour of the green building rating tools we keep bumping into on projects: what each one rates, how they differ, and why they matter for cost and programme. There's a quiz at the end, so keep your phones handy.", "Why ratings & the map": "Why bother with ratings? Because “green” means nothing until someone measures it. The numbers on the left show how big this has got in NZ. The map on the right is the whole talk on one page: commercial at the top, homes at the bottom, design-and-build tools on the left, real-world performance on the right.", "Green Star": "Green Star is the big one for commercial work, run by the NZ Green Building Council. 4 stars is best practice, 5 is NZ excellence, 6 is world leadership. The key change: from May 2026 there are hard upfront carbon limits you can't trade away. For us, that means a lot of evidence to track through the build.", "Homestar": "Homestar is Green Star's little sibling for homes. It rates 6 to 10 stars, and 6 (60 points) is the minimum to certify. The Built rating is what certifies the home; a Design rating is optional but useful early on. Kāinga Ora builds to 6 Homestar, so it turns up in volume housing.", "Passive House": "Passive House is different: it's not a points system, it's a strict physics standard. Pass or fail. Tap the hotspots to walk through the five principles. The big one for builders is airtightness: no more than 0.6 air changes an hour, tested on site with a blower door.", "NABERSNZ & Living Building Challenge": "Two lighter-touch ones. NABERSNZ is an energy report card based on 12 months of real bills, not a model. Living Building Challenge is the moonshot: the building has to give back more than it takes, proven over a year. NZ's first was Ngāi Tūhoe's Te Kura Whare.", "Carbon & what's changing": "Upfront carbon is the emissions baked in before anyone moves in. Green Star now sets hard limits on it. The QS parallel: carbon is measured a lot like cost, with take-offs, rates and budgets.", "Side by side": "The cheat sheet. Tap the chips to filter. Three international tools you'll hear about: LEED from the US is the most widely used worldwide and rates Certified up to Platinum. BREEAM from the UK is the oldest, from 1990, rated Pass to Outstanding. WELL from the US focuses on people's health and wellbeing, Bronze to Platinum. We'll mostly see these on projects for global clients or multinational tenants.", "Guess the premium": "Let's test those QS instincts. Ask the room to shout out a guess for each one, then tap to reveal. The point to land: the real premium is usually much smaller than people think, and Kwanto's own costings are behind the Homestar figure.", "Why it matters to Kwanto": "So what does this mean for us? Four things: clients will ask what a rating costs; certification costs belong in the cost plan; value engineering needs a sustainability check; and carbon reporting is a natural extension of what we already do.", "Team quiz": "Quiz time! Point people to the QR code. Wait until most names are on screen, then start. 10 questions, getting harder, with two wild cards that weren't in the slides. One point per correct answer; speed only breaks ties.", "Ngā mihi": "That's a wrap. Three things to remember: Green Star rates commercial, Homestar rates homes, Passive House rates physics. Then open it up for questions. Ngā mihi!"};
+const NOTES={"Title": "Kia ora everyone. Today is a quick tour of the green building rating tools we keep bumping into on projects: what each one rates, how they differ, and why they matter for cost and programme. There's a quiz at the end, so keep your phones handy.", "Why ratings & the map": "Why bother with ratings? Because “green” means nothing until someone measures it. The numbers on the left show how big this has got in NZ. The map on the right is the whole talk on one page: commercial at the top, homes at the bottom, design-and-build tools on the left, real-world performance on the right.", "Green Star": "Green Star is the big one for commercial work, run by the NZ Green Building Council. 4 stars is best practice, 5 is NZ excellence, 6 is world leadership. The key change: from May 2026 there are hard upfront carbon limits you can't trade away. For us, that means a lot of evidence to track through the build.", "Homestar": "Homestar is Green Star's little sibling for homes. It rates 6 to 10 stars, and 6 (60 points) is the minimum to certify. The Built rating is what certifies the home; a Design rating is optional but useful early on. Kāinga Ora builds to 6 Homestar, so it turns up in volume housing.", "Passive House": "Passive House is different: it's not a points system, it's a strict physics standard. Pass or fail. Tap the hotspots to walk through the five principles. The big one for builders is airtightness: no more than 0.6 air changes an hour, tested on site with a blower door.", "NABERSNZ & Living Building Challenge": "Two lighter-touch ones. NABERSNZ is an energy report card based on 12 months of real bills, not a model. Living Building Challenge is the moonshot: the building has to give back more than it takes, proven over a year. NZ's first was Ngāi Tūhoe's Te Kura Whare.", "Carbon & what's changed": "Upfront carbon is the emissions baked in before anyone moves in. Green Star now sets hard limits on it. The QS parallel: carbon is measured a lot like cost, with take-offs, rates and budgets.", "Side by side": "The cheat sheet. Tap the chips to filter. Three international tools you'll hear about: LEED from the US is the most widely used worldwide and rates Certified up to Platinum. BREEAM from the UK is the oldest, from 1990, rated Pass to Outstanding. WELL from the US focuses on people's health and wellbeing, Bronze to Platinum. We'll mostly see these on projects for global clients or multinational tenants.", "Guess the premium": "Let's test those QS instincts. Ask the room to shout out a guess for each one, then tap to reveal. The point to land: the real premium is usually much smaller than people think, and Kwanto's own costings are behind the Homestar figure.", "Why it matters to Kwanto": "So what does this mean for us? Four things: clients will ask what a rating costs; certification costs belong in the cost plan; value engineering needs a sustainability check; and carbon reporting is a natural extension of what we already do.", "Team quiz": "Quiz time! Point people to the QR code. Wait until most names are on screen, then start. 10 questions, getting harder, with two wild cards that weren't in the slides. One point per correct answer; speed only breaks ties.", "Ngā mihi": "That's a wrap. Three things to remember: Green Star rates commercial, Homestar rates homes, Passive House rates physics. Then open it up for questions. Ngā mihi!"};
 function pushRemote(){
   document.documentElement.classList.toggle('remote-on', !!(LIVE.remotes && LIVE.remotes.some(c=>c.open)));
   if(!LIVE.remotes || !LIVE.remotes.length) return;
